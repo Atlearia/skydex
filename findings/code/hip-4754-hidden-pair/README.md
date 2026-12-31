@@ -1,11 +1,24 @@
 # HIP 4754 Ab | Reproducing the two cool spectra
 
-Run from the root of the Skydex repository. Python 3 with NumPy, SciPy, Astropy, requests, Matplotlib and Pillow is sufficient. The first two commands use only the supplied tables. The last two repeat the reduction from the [Keck Observatory Archive](https://koa.ipac.caltech.edu/) and test the new measurements. They require about 420 MB for 100 FITS files.
+Run these commands from the root of the Skydex repository using Python 3, NumPy, SciPy, Astropy, requests, Matplotlib and Pillow. The first three use only the attached tables.
 
 ```sh
 D=findings/code/hip-4754-hidden-pair
+python3 "$D/compare_blind.py"
 python3 "$D/orbit.py"
 python3 "$D/figure.py" --out hip4754.webp
+```
+
+To repeat the two-order blind measurement from the [Keck Observatory Archive](https://koa.ipac.caltech.edu/) and the [PHOENIX library](https://phoenix.astro.physik.uni-goettingen.de/data/v1.0/HiResFITS/), use the commands below. Allow about 400 MB of downloads. Only small extracted arrays are retained. The dispersion coefficients and barycentric corrections are supplied as fixed inputs. [BLIND.md](BLIND.md) describes the analysis, its exploratory choices and the shuffled visits.
+
+```sh
+python3 "$D/blind_extract.py" --out hip4754-orders
+python3 "$D/blind_fit.py" --input hip4754-orders
+```
+
+For the original six-order reduction, run the following separately. This route caches the public FITS files.
+
+```sh
 python3 "$D/measure.py" --cache hip4754-fits --out hip4754-out
 python3 "$D/orbit.py" --input hip4754-out
 ```
@@ -20,9 +33,9 @@ The cache and output directories are local. Numerical results can vary slightly 
 
 ## Reading the figure
 
-**Top.** Each row shows one night of Keck observations. The dashed line marks the velocity predicted for Ab on that date. Subtracting that velocity from every trial puts the prediction at zero. Brighter bands indicate closer matches to the cool-star template. The same color scale applies to every row. The plot interpolates linearly between adjacent velocity samples within ±52 km/s of the prediction. It never interpolates between nights. Triangles show the fitted velocities. The joint fit can place them slightly off the single-template peaks. The gap is their separation. January has one blended signal.
+The [waterfall](../../assets/hip-4754-hidden-pair/profiles.webp) stacks six nightly correlation profiles on a common scale. Every row uses the same fixed horizontal velocity window around the independently predicted motion of Ab. The dotted line is zero in that frame. The trace shows the six-order correlation with a cool-star template, with stronger positive correlations filled in. Shape-preserving interpolation joins adjacent samples within each night. Dates are equally spaced for display.
 
-**Bottom.** The curves predict the velocities of the bright star (cyan) and the companion (gold) at the actual observing dates and between visits. The thin horizontal line marks the systemic velocity on the Gaia scale. The points are Keck measurements, excluded from the orbital fit. Gold circles show the midpoint of two peaks and the open diamond shows the single January feature. The 347 days describe the motion of the bright star and its companion. The orbital period within the faint pair remains unknown.
+Gold ticks mark the velocities from the two-order blind fit, positioned vertically on the trace for visibility. The right axis gives the separation of the two blind velocities in km/s. The single January mark represents an unresolved blend. See [measurements.csv](measurements.csv) for the original velocities and [blind_estimates.csv](blind_estimates.csv) for the second fit.
 
 ## From images to velocities
 

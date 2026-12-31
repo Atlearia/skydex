@@ -1,6 +1,6 @@
 # HIP 4754 | Scope of the discovery
 
-Search completed on 30 December 2026 (Toronto). The relevant question is whether anyone has already separated **two cool spectra inside Ab**, the companion on the 347-day orbit. This is a proposed new stellar component in a known system. The first observations, the outer orbit, suspicion of a massive companion, detection of a secondary feature and discovery of the wider neighbor all belong to earlier work.
+Initial search on 30 December 2026 (Toronto), updated on 31 December 2026 (UTC). The relevant question is whether anyone has already separated **two cool spectra inside Ab**, the companion on the 347-day orbit. This is a proposed new stellar component in a known system. The first observations, the outer orbit, suspicion of a massive companion, detection of a secondary feature and discovery of the wider neighbor all belong to earlier work.
 
 ## Literature and catalogues
 
@@ -23,5 +23,13 @@ No matching spectral triple emerged from the inspected tables of [Han et al. 202
 [ads.csv](ads.csv) contains the exact 23 completed SciX searches and rerun links. The 329 returned records correspond to 257 distinct ADS bibcodes after removing overlaps. Screening covered titles with targeted abstracts, highlights, papers and tables. Many number matches were unrelated. Broad queries with timeout warnings were excluded and replaced with smaller searches. These cover the object, the Hipparcos, Giclas, BD, WDS, infrared, TIC and Gaia identifiers, observers and the papers citing the earlier detections. Citation searches included all 10 citations then shown for 2012 and 30 for 2019, plus 68 multiplicity-related citations to the 2002 orbit survey. A separate SIMBAD check used 22 aliases and 48 linked references.
 
 A scan through [Skydex snapshot 5f33d40](https://github.com/dexes-org/skydex/tree/5f33d409f210afa3fe94f7da79d93dc58c1e9616) included 5,775 public PR heads and 70,385 distinct file versions. Text, extracted PDF text and paths were screened by identifiers and position. Image pixels and superseded auto-generated timestamp contents were excluded. The [comparison table in PR 5411](https://github.com/dexes-org/skydex/blob/5f33d409f210afa3fe94f7da79d93dc58c1e9616/findings/followups/gaia-dr4-long-orbits-hipparcos-test/code/true-periods-from-the-ground-show-which-are-safe/compared.csv#L30) compares the already known orbit with SB9. It makes no claim about resolving Ab.
+
+## 31 December 2026 update
+
+The latest [Multiple Star Catalog distribution](http://www.ctio.noirlab.edu/~atokovin/stars/) linked at the time of this check, dated 19 June 2026, still lists only A–B and Aa–Ab. The SIMBAD bibliography, SB9 and WDS queries returned the same object and earlier identifications. The [2026 EMIR survey](https://doi.org/10.1051/0004-6361/202659217) includes BD+15 150 in a search at much wider separations.
+
+For the incomplete Li et al. 2021 check, a [120 arcsecond search of the DR7 medium-resolution survey](https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=V/156/dr7mrs&-c=15.27709689%20%2B16.37265459&-c.rs=120) returned no exposure near HIP 4754. The same catalogue recovered the eleven blue exposures of the three example triples in the published Table 1. This reduces the likelihood of an overlap but does not check the complete list. Direct live SBX queries still failed.
+
+The [Skydex index](https://skydex.org/) at 13:01 UTC had 3,732 entries with identifier fields. Screening their names and identifiers, and checking the 3,134 numeric positions for matches within 120 arcseconds, yielded no corresponding entry. Additional checks covered the public main branch, recent open and closed PRs, and changed files by name, sky position and aliases. The existing public draft in this fork was excluded from competing reports.
 
 No earlier public identification of both cool spectra in Ab was found in the records checked. The search cannot exclude unindexed literature, omissions from machine-readable tables or unpublished work.
