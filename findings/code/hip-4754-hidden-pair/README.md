@@ -1,6 +1,6 @@
 # HIP 4754 Ab | Reproducing the two cool spectra
 
-Run from the root of the Skydex repository. Python 3 with NumPy, SciPy, Astropy, requests, Matplotlib and Pillow is sufficient. The first command uses only the supplied tables. The last two repeat the reduction from the [Keck Observatory Archive](https://koa.ipac.caltech.edu/) and test the new measurements. They require about 420 MB for 100 FITS files.
+Run from the root of the Skydex repository. Python 3 with NumPy, SciPy, Astropy, requests, Matplotlib and Pillow is sufficient. The first two commands use only the supplied tables. The last two repeat the reduction from the [Keck Observatory Archive](https://koa.ipac.caltech.edu/) and test the new measurements. They require about 420 MB for 100 FITS files.
 
 ```sh
 D=findings/code/hip-4754-hidden-pair
@@ -15,8 +15,14 @@ The cache and output directories are local. Numerical results can vary slightly 
 ## Reading the evidence
 
 - **measurements.csv** gives UT night, mean UTC Julian date, number of science exposures, bright-star velocity, two fitted cool velocities, their simple mean and their separation. All velocities are barycentric in km/s. Blue and red are ordered afresh each night. No period or permanent component label enters the search. Blank peaks on 2004-01-28 mean one blended measurement in the center column.
-- **profiles.csv** gives the normalized correlation with one shifted cool template after projecting out the bright template and its derivative. The figure displays a common velocity window from −160 to −10 km/s. All 161 trial lags per visit are tabulated. The pair fit uses the joint correlation of two templates, so a triangle need not fall exactly on a one-template maximum.
+- **profiles.csv** gives the normalized correlation with one shifted cool template after projecting out the bright template and its derivative. All 161 trial lags per visit are tabulated.
 - **grid.csv** gives the two fitted integer lags, single-template lag and percentage reduction in projected squared residuals against a rotation-broadened single star. The full grid spans ±80 pixels with 4.28 km/s per pixel. The separation floor is four pixels. All grid rows force a pair, including the unresolved visit and the reversed-template control. Peak stability is essential.
+
+## Reading the figure
+
+**Top.** Each row shows one night of Keck observations. The dashed line marks the velocity predicted for Ab on that date. Subtracting that velocity from every trial puts the prediction at zero. Brighter bands indicate closer matches to the cool-star template. The same color scale applies to every row. The plot interpolates linearly between adjacent velocity samples within ±52 km/s of the prediction. It never interpolates between nights. Triangles show the fitted velocities. The joint fit can place them slightly off the single-template peaks. The gap is their separation. January has one blended signal.
+
+**Bottom.** The curves predict the velocities of the bright star (cyan) and the companion (gold) at the actual observing dates and between visits. The thin horizontal line marks the systemic velocity on the Gaia scale. The points are Keck measurements, excluded from the orbital fit. Gold circles show the midpoint of two peaks and the open diamond shows the single January feature. The 347 days describe the motion of the bright star and its companion. The orbital period within the faint pair remains unknown.
 
 ## From images to velocities
 

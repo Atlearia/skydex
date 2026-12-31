@@ -1,7 +1,7 @@
 ---
 id: hip-4754-hidden-pair
-name: "Two stars inside the unseen companion of HIP 4754"
-short_description: "Keck spectra reveal two faint stars moving around the companion’s predicted center."
+name: "A possible fourth star in HIP 4754"
+short_description: "Two faint stars appear to share the path of one known companion."
 claim: "I identify two moving cool-star spectra in the 347-day companion of HIP 4754, evidence for one additional stellar component in the known hierarchy."
 claim_type: new discovery
 kind: multiple-star
@@ -12,11 +12,11 @@ discovered_date: "2026-12-26"
 viewer: figure
 images:
   cutout: null
-  fov_arcsec: 48
+  fov_arcsec: 180
   survey: dss2
   crosshair: true
   figure: "findings/assets/hip-4754-hidden-pair/profiles.webp"
-  figure_caption: "Each blue curve measures how well a cool-star spectrum matches at different speeds after subtracting the bright star. Triangles mark the fitted velocities. The dashed line predicts the center of the pair from independent data."
+  figure_caption: "Two bright bands flank the predicted center on five nights. Below, the Keck points follow curves predicted from 60 other measurements."
 coords:
   ra_deg: 15.27709689
   dec_deg: 16.37265459
@@ -58,7 +58,7 @@ reproduce:
     - path: findings/code/hip-4754-hidden-pair/orbit.py
       label: "Predict the companion velocity without using the Keck data"
     - path: findings/code/hip-4754-hidden-pair/figure.py
-      label: "Draw the figure from the measured profiles"
+      label: "Plot six nights of Keck data and the 347-day orbit"
     - path: findings/code/hip-4754-hidden-pair/measurements.csv
       label: "Six nights of Keck velocity measurements"
     - path: findings/code/hip-4754-hidden-pair/profiles.csv
@@ -85,7 +85,7 @@ reported_to: "not yet"
 
 ## Plain-language summary
 
-Astronomers knew the bright star in HIP 4754 takes about 347 days to orbit a surprisingly heavy companion. In archived Keck spectra, I find two faint stars sharing that companion’s motion. Counting the much wider neighbor would bring the system to four stars if all are bound.
+Every 347 days, the bright star in HIP 4754 completes an orbit around a surprisingly heavy companion. In archived Keck spectra, I see two faint stars moving together along the companion’s predicted path. If the wider neighbor is bound to them, that makes four stars.
 
 ## Introduction
 
@@ -97,18 +97,18 @@ I extracted 32 infrared exposures taken on six nights, subtracted a model of the
 
 ## Results
 
-Two peaks recur on five nights, separated by 28–69 km/s. Assuming similar masses, their midpoint tracks Ab’s predicted speed to 1.1 km/s RMS. Even picking the closer individual peak each night misses by 26 km/s RMS.
+On five nights, two peaks straddle the predicted velocity of Ab. Their separation ranges from 28 to 69 km/s. If the stars have similar masses, their midpoint traces the motion of the pair. It matches the prediction to 1.1 km/s RMS. Even choosing the closer peak each night gives a 26 km/s RMS error.
 
-| Night (UT) | Cool velocities (km/s) | Predicted center (km/s) |
-| --- | ---: | ---: |
-| 17 Jul 2002 | −113, −45 | −78 |
-| 14 Dec 2002 | −115, −87 | −101 |
-| 14 Jun 2003 | −103, −44 | −75 |
-| 8 Sep 2003 | −123, −57 | −89 |
-| 28 Jan 2004 | −96 blended | −98 |
-| 22 Jul 2004 | −101, −65 | −85 |
+| Night (UT) | Cool signals (km/s) | Midpoint (km/s) | Prediction (km/s) |
+| --- | ---: | ---: | ---: |
+| 17 Jul 2002 | −113, −45 | −79 | −78 |
+| 14 Dec 2002 | −115, −87 | −101 | −101 |
+| 14 Jun 2003 | −103, −44 | −74 | −75 |
+| 8 Sep 2003 | −123, −57 | −90 | −89 |
+| 28 Jan 2004 | −96 blended | — | −98 |
+| 22 Jul 2004 | −101, −65 | −83 | −85 |
 
-The January data support one blended feature. Calibration and template choice can shift velocities by several km/s.
+The table rounds each measurement independently. In January the signals blend into one feature. Calibration and template choice can shift velocities by several km/s.
 
 ## Discussion
 
