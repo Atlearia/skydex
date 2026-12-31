@@ -9,6 +9,9 @@ summary: "Two spectra from 1996 put the faint component at +28.0 km/s relative t
 coords:
   ra_deg: 208.930095
   dec_deg: -59.377734
+images:
+  figure: findings/followups/nsv-19992-second-binary/assets/aat-1996-velocity-test/velocity.webp
+  figure_caption: "The faint star peaks at +28.01 km/s, close to the +29.28 prediction. The sky peaks separately at +11.21 km/s."
 evidence:
   - label: "Anglo-Australian Telescope"
     value: "7 June 1996 · two 30-minute spectra"
@@ -23,6 +26,8 @@ evidence:
 reproduce:
   command: "python3 findings/followups/nsv-19992-second-binary/code/aat-1996-velocity-test/audit.py"
   files:
+    - path: findings/followups/nsv-19992-second-binary/code/aat-1996-velocity-test/figure.py
+      label: Recreate the velocity plot and wavelength map
     - path: findings/followups/nsv-19992-second-binary/code/aat-1996-velocity-test/profiles.csv
       label: "Starlight, background and six control scans"
     - path: findings/followups/nsv-19992-second-binary/code/aat-1996-velocity-test/audit.py
@@ -134,6 +139,10 @@ I then used 22 cleaner VLT measurements, 21 spectra from May 2000 and constraint
 | Measured in sky background | +11.21 km/s |
 
 ## Could it be scattered sunlight?
+
+![Starlight and sky at different velocities in the 1996 spectra](findings/followups/nsv-19992-second-binary/assets/aat-1996-velocity-test/velocity.webp)
+
+The lower panel shows each wavelength block separately. Gold means a positive match and blue a negative one. The triangle marks the strongest sampled point at +28.5 km/s. Fitting the peak between samples gives +28.01 km/s.
 
 The chart scans the full velocity range. Higher scores indicate a better match to the absorption lines. The shaded band marks the approximate shared-orbit prediction range. The sky and outer edges of the slit peak close to the expected sunlight velocity of +11.31 km/s. Thirty of 32 wavelength blocks favor the stellar peak. Removing each quarter of the wavelength range in turn moves it between +27.2 and +29.6 km/s.
 
